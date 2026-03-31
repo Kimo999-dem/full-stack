@@ -1,0 +1,35 @@
+{
+  "title": "Create New Post",
+  "subtitle": "Share your feedback with the team",
+  "titleLabel": "Title",
+  "titlePlaceholder": "Brief summary of your feedback",
+  "descriptionLabel": "Description",
+  "descriptionPlaceholder": "Provide detailed information about your feedback",
+  "categoryLabel": "Category",
+  "categoryPlaceholder": "Select a category",
+  "statusLabel": "Status",
+  "statusPlaceholder": "Select status",
+  "attachmentLabel": "Attachment (Optional)",
+  "attachmentHelp": "Upload an image or PDF (max 5MB)",
+  "submitButton": "Create Post",
+  "cancelButton": "Cancel",
+  "categories": {
+    "bug": "Bug - Something is broken",
+    "feature": "Feature - New functionality request",
+    "improvement": "Improvement - Enhancement to existing feature"
+  },
+  "statuses": {
+    "open": "Open - Not started",
+    "in_progress": "In Progress - Being worked on",
+    "closed": "Closed - Completed or resolved"
+  },
+  "errorMessages": {
+    "titleRequired": "Title is required",
+    "descriptionRequired": "Description is required",
+    "categoryRequired": "Category is required",
+    "fileTooLarge": "File size must be less than 5MB",
+    "invalidFileType": "Only images and PDFs are allowed",
+    "uploadFailed": "Failed to upload file",
+    "createFailed": "Failed to create post"
+  }
+}

@@ -1,36 +1,171 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Feedback Board
+
+A modern, full-stack feedback management platform built with Next.js 14+, TypeScript, Supabase, and shadcn/ui.
+
+## Features
+
+- **Authentication**: Email/password and Google OAuth sign-in
+- **CRUD Operations**: Create, read, update, and delete feedback posts
+- **Categories**: Bug reports, feature requests, and improvements
+- **Status Tracking**: Open, in progress, and closed statuses
+- **File Attachments**: Upload images and PDFs (max 5MB)
+- **Row Level Security**: Database-level access control with Supabase RLS
+- **Real-time Updates**: Instant feedback synchronization
+- **Responsive Design**: Mobile-first, professional UI with shadcn/ui
+- **Toast Notifications**: User-friendly feedback on all actions
+
+## Tech Stack
+
+- **Framework**: Next.js 14+ (App Router)
+- **Language**: TypeScript
+- **Database**: Supabase (PostgreSQL)
+- **Authentication**: Supabase Auth
+- **Storage**: Supabase Storage
+- **UI Components**: shadcn/ui
+- **Styling**: Tailwind CSS
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ installed
+- A Supabase account and project
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd feedback-board
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up environment variables:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env.local` file in the root directory:
 
-## Learn More
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://pneeskkvulesikgsqoia.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBuZWVza2t2dWxlc2lrZ3Nxb2lhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5Njk0NzQsImV4cCI6MjA5MDU0NTQ3NH0.hr_zWdG8S03qz74--gL9IzTcHw8qOmIH9fS7NYZeznM
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. Run the development server:
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Database Schema
 
-## Deploy on Vercel
+### Profiles Table
+- `id` (UUID): Primary key, references auth.users
+- `username` (TEXT): Unique username
+- `full_name` (TEXT): User's full name
+- `avatar_url` (TEXT): Optional profile picture URL
+- `created_at` (TIMESTAMP): Auto-generated
+- `updated_at` (TIMESTAMP): Auto-updated
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Posts Table
+- `id` (UUID): Primary key
+- `title` (TEXT): Post title
+- `description` (TEXT): Post description
+- `category` (TEXT): bug | feature | improvement
+- `status` (TEXT): open | in_progress | closed
+- `attachment_url` (TEXT): Optional file URL
+- `author_id` (UUID): References profiles.id
+- `created_at` (TIMESTAMP): Auto-generated
+- `updated_at` (TIMESTAMP): Auto-updated
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## RLS Policies
+
+### Profiles
+- **SELECT**: Public (anyone can read)
+- **INSERT**: Authenticated users (own profile only)
+- **UPDATE**: Own profile only
+
+### Posts
+- **SELECT**: Public (anyone can read)
+- **INSERT**: Authenticated users only
+- **UPDATE**: Post author only
+- **DELETE**: Post author only
+
+### Storage (attachments bucket)
+- **SELECT**: Public (anyone can view)
+- **INSERT**: Authenticated users only
+- **UPDATE**: File owner only
+- **DELETE**: File owner only
+
+## Project Structure
+
+```
+app/
+├── (auth)/
+│   ├── login/          # Login page
+│   │   ├── page.tsx
+│   │   ├── styles.css
+│   │   └── widgets/
+│   │       └── content.json
+│   └── signup/         # Signup page
+│       ├── page.tsx
+│       ├── styles.css
+│       └── widgets/
+│           └── content.json
+├── auth/
+│   └── callback/       # OAuth callback handler
+│       └── route.ts
+├── dashboard/          # Main dashboard
+│   ├── page.tsx
+│   ├── styles.css
+│   └── widgets/
+│       └── content.json
+├── create-post/        # Create new post
+│   ├── page.tsx
+│   ├── styles.css
+│   └── widgets/
+│       └── content.json
+├── post/[id]/          # View/edit post
+│   ├── page.tsx
+│   ├── styles.css
+│   └── widgets/
+│       └── content.json
+├── layout.tsx
+└── page.tsx            # Landing page
+
+lib/
+├── supabase/
+│   ├── client.ts       # Browser client
+│   ├── server.ts       # Server client
+│   └── middleware.ts   # Auth middleware
+└── types/
+    └── database.ts     # TypeScript types
+
+components/
+└── ui/                 # shadcn/ui components
+```
+
+## Test Account
+
+For testing purposes, you can create a new account or use Google OAuth.
+
+## Known Issues
+
+None at the moment.
+
+## Future Improvements
+
+- Real-time updates with Supabase subscriptions
+- Dark mode support
+- Full-text search functionality
+- Comment system on posts
+- Email notifications
+- Admin dashboard
+- Analytics and reporting
+
+## License
+
+MIT

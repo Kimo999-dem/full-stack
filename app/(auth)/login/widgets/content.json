@@ -1,0 +1,18 @@
+{
+  "title": "Welcome Back",
+  "subtitle": "Sign in to your account to continue",
+  "emailLabel": "Email Address",
+  "emailPlaceholder": "Enter your email",
+  "passwordLabel": "Password",
+  "passwordPlaceholder": "Enter your password",
+  "submitButton": "Sign In",
+  "googleButton": "Continue with Google",
+  "dividerText": "or",
+  "signupPrompt": "Don't have an account?",
+  "signupLink": "Sign up",
+  "errorMessages": {
+    "invalidCredentials": "Invalid email or password",
+    "emailRequired": "Email is required",
+    "passwordRequired": "Password is required"
+  }
+}

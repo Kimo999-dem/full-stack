@@ -1,0 +1,34 @@
+{
+  "backButton": "Back to Dashboard",
+  "editButton": "Edit",
+  "deleteButton": "Delete",
+  "saveButton": "Save Changes",
+  "cancelButton": "Cancel",
+  "titleLabel": "Title",
+  "descriptionLabel": "Description",
+  "categoryLabel": "Category",
+  "statusLabel": "Status",
+  "attachmentLabel": "Attachment",
+  "categories": {
+    "bug": "Bug",
+    "feature": "Feature",
+    "improvement": "Improvement"
+  },
+  "statuses": {
+    "open": "Open",
+    "in_progress": "In Progress",
+    "closed": "Closed"
+  },
+  "deleteConfirm": {
+    "title": "Delete Post",
+    "description": "Are you sure you want to delete this post? This action cannot be undone.",
+    "confirm": "Delete",
+    "cancel": "Cancel"
+  },
+  "errorMessages": {
+    "notFound": "Post not found",
+    "unauthorized": "You are not authorized to edit this post",
+    "updateFailed": "Failed to update post",
+    "deleteFailed": "Failed to delete post"
+  }
+}

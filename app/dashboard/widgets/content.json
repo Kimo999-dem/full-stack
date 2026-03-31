@@ -1,0 +1,25 @@
+{
+  "title": "Feedback Board",
+  "subtitle": "Share your ideas and report issues",
+  "createButton": "Create Post",
+  "filterAll": "All",
+  "filterBug": "Bugs",
+  "filterFeature": "Features",
+  "filterImprovement": "Improvements",
+  "sortNewest": "Newest First",
+  "sortOldest": "Oldest First",
+  "emptyState": {
+    "title": "No posts yet",
+    "description": "Be the first to share your feedback"
+  },
+  "categories": {
+    "bug": "Bug",
+    "feature": "Feature",
+    "improvement": "Improvement"
+  },
+  "statuses": {
+    "open": "Open",
+    "in_progress": "In Progress",
+    "closed": "Closed"
+  }
+}

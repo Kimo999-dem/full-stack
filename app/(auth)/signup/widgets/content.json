@@ -1,0 +1,25 @@
+{
+  "title": "Create Account",
+  "subtitle": "Join us to share your feedback",
+  "usernameLabel": "Username",
+  "usernamePlaceholder": "Choose a username",
+  "fullNameLabel": "Full Name",
+  "fullNamePlaceholder": "Enter your full name",
+  "emailLabel": "Email Address",
+  "emailPlaceholder": "Enter your email",
+  "passwordLabel": "Password",
+  "passwordPlaceholder": "Create a password",
+  "submitButton": "Create Account",
+  "googleButton": "Continue with Google",
+  "dividerText": "or",
+  "loginPrompt": "Already have an account?",
+  "loginLink": "Sign in",
+  "errorMessages": {
+    "usernameRequired": "Username is required",
+    "fullNameRequired": "Full name is required",
+    "emailRequired": "Email is required",
+    "passwordRequired": "Password is required",
+    "passwordTooShort": "Password must be at least 6 characters",
+    "signupFailed": "Failed to create account"
+  }
+}
